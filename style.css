@@ -427,40 +427,100 @@ header a:hover {
     gap: 20px;
 }
 
+
+/* ---------- PROFESSIONAL SKILL CARDS ---------- */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
 .skill-card {
-    background: rgba(16, 26, 20, 0.94);
+    background: rgba(16, 26, 20, 0.95);
     border: 1px solid var(--border);
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 12px;
     transition: 0.3s ease;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(6px);
 }
 
 .skill-card:hover {
     border-color: var(--green);
-    transform: translateY(-5px);
-    box-shadow: 0 0 18px rgba(0, 255, 136, 0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 0 22px rgba(0, 255, 136, 0.15);
 }
 
 .skill-card h3 {
     color: var(--green);
-    margin-bottom: 12px;
+    font-size: 19px;
+    margin-bottom: 14px;
 }
 
 .skill-card p {
     color: var(--muted);
     font-size: 14px;
-    margin-bottom: 15px;
+    line-height: 1.7;
+    min-height: 72px;
+    margin-bottom: 18px;
 }
 
-.skill-card span {
+/* Skill Tags */
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.skill-tags span {
     display: inline-block;
+    padding: 5px 10px;
+    color: #b8ffda;
+    background: rgba(0, 255, 136, 0.07);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+/* Skill Level */
+
+.skill-level {
+    margin-top: 15px;
+}
+
+.skill-level > span {
+    display: block;
     color: var(--green);
     font-size: 12px;
-    border: 1px solid var(--green);
-    padding: 4px 10px;
-    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 9px;
 }
+
+.skill-bar {
+    height: 6px;
+    width: 100%;
+    background: #25352c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: var(--green);
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--green);
+}
+
+.skill-progress.intermediate {
+    width: 65%;
+}
+
+.skill-progress.basic {
+    width: 35%;
+}
+
 
 /* ---------- MY TOOLS ---------- */
 
@@ -1046,5 +1106,144 @@ html {
 
     .binary-digit {
         display: none;
+    }
+}
+
+
+/* ---------- NETWORKING PROJECT POPUP FIX ---------- */
+
+.networking-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.skill-project-popup {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    transform: translate(-50%, 10px);
+
+    width: min(320px, 90vw);
+    padding: 22px;
+
+    background: #080f0b;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                visibility 0.25s ease;
+
+    z-index: 1000;
+}
+/* Python Skill - Hash Generator Popup */
+
+.python-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.python-card:hover .skill-project-popup,
+.python-card:focus-within .skill-project-popup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+/* Hover over card OR popup */
+
+
+.networking-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.skill-project-popup {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 10px);
+
+    width: min(320px, 90vw);
+    padding: 22px;
+
+    background: #080f0b;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: 0.25s ease;
+
+    z-index: 1000;
+}
+
+/* Invisible bridge: card aur popup ke beech */
+
+.skill-project-popup::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -20px;
+    height: 20px;
+}
+
+/* Keep popup open while cursor moves into it */
+
+.networking-card:hover .skill-project-popup,
+.networking-card:focus-within .skill-project-popup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.skill-project-popup h4 {
+    color: white;
+    margin: 12px 0;
+}
+
+.skill-project-popup p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.skill-project-popup a {
+    display: inline-block;
+    color: var(--green);
+    margin-top: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .skill-project-popup {
+        position: static;
+        display: none;
+        width: 100%;
+        transform: none;
+        margin-top: 20px;
+        pointer-events: auto;
+    }
+
+    .networking-card:hover .skill-project-popup,
+    .networking-card:focus-within .skill-project-popup {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
     }
 }
